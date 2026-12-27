@@ -72,6 +72,32 @@ Two patterns:
 - **Unrelated set** (bulk outreach): every role on a different domain, mail from
   a subdomain through a sending service.
 
+### The routes
+
+Bulk outreach: a sending service, with replies and clicks on other domains.
+
+```mermaid
+flowchart LR
+    S[Sender] --> U["Sending service<br>mail.unosend.co"]
+    U -->|"From: un2.rowshield.dev"| I[Your inbox]
+    I -->|reply| R[teamveristria.com]
+    I -->|click| L[stacksolutions.dev]
+    R --> S
+    L --> S
+```
+
+Plugin pitch: a mail host, with replies on the sending domain.
+
+```mermaid
+flowchart LR
+    S[Sender] --> M["Mail host<br>mout.perfora.net (IONOS)"]
+    M -->|"From: tryprotocolcart.com"| I[Your inbox]
+    I -->|reply| R[tryprotocolcart.com]
+    I -->|click| L[protocolcart.com]
+    R --> S
+    L --> S
+```
+
 DNS records on a sending domain:
 
 - **MX** lets it receive replies and bounces.
