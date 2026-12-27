@@ -28,3 +28,4 @@ read. The registrable domain is taken as the last two labels, so names such as
 ## Cases
 
 - [2026-12-27: bulk sales outreach](cases/2026-12-27-bulk-outreach.md)
+- [2026-12-27: WooCommerce plugin pitch](cases/2026-12-27-woocommerce-plugin-pitch.md)
