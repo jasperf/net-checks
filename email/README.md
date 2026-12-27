@@ -53,6 +53,35 @@ domain matches the linked one, whether links carry an ID or your domain, and
 whether the details about you are right. Marking it as spam counts against the
 sending domain.
 
+## Domain setups
+
+The point of using several domains is to keep complaints away from the one the
+sender cares about.
+
+| Role | What it does | Plugin pitch | Bulk outreach |
+|---|---|---|---|
+| Sending (From, Return-Path, DKIM) | takes the spam complaints | `tryprotocolcart.com` | `un2.rowshield.dev` |
+| Reply-To | collects answers if sending is blocked | not set | `teamveristria.com` |
+| Linked site | what the reader clicks | `protocolcart.com` | `stacksolutions.dev` |
+| Company | the name in the footer | `protocolcart.com` | `veristria.com` |
+
+Two patterns:
+
+- **Lookalike pair** (plugin pitch): a main domain and a `try` copy, registered a
+  day apart at the same registrar, mail hosted there too.
+- **Unrelated set** (bulk outreach): every role on a different domain, mail from
+  a subdomain through a sending service.
+
+DNS records on a sending domain:
+
+- **MX** lets it receive replies and bounces.
+- **SPF** lists the servers allowed to send for it.
+- **DKIM** publishes the key that verifies the signature.
+- **DMARC** says what to do when those fail. `p=none` means only monitor.
+
+Someone who owns a new domain can set all of these up correctly, so a pass
+proves control of the domain and nothing about intent.
+
 ## Cases
 
 - [2026-12-27: bulk sales outreach](cases/2026-12-27-bulk-outreach.md)
