@@ -98,6 +98,23 @@ flowchart LR
     L --> S
 ```
 
+### DNS findings: bulk outreach sender
+
+Looked up on 2026-12-27; records can change.
+
+| Record | Name | What it says |
+|---|---|---|
+| SPF | `un2.rowshield.dev` | `include:unosend.co`: the service may send for it |
+| DKIM | `unosend._domainkey.un2.rowshield.dev` | public key that verifies the signature |
+| DMARC | `_dmarc.un2.rowshield.dev` | `p=none`: monitor only |
+| MX | `un2.rowshield.dev` | none returned, so replies need the Reply-To domain |
+| SPF | `rowshield.dev` | allows Unosend, Mailgun, Brevo, Mailjet and two others |
+| TXT | `rowshield.dev` | forwards incoming mail to an address at `teamveristria.com` |
+
+The forwarding record links the parent of the sending domain to the Reply-To
+domain, so one operator very likely controls both. The long SPF list suggests
+they can switch sending services.
+
 DNS records on a sending domain:
 
 - **MX** lets it receive replies and bounces.
