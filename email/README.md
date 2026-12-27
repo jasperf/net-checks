@@ -115,6 +115,28 @@ The forwarding record links the parent of the sending domain to the Reply-To
 domain, so one operator very likely controls both. The long SPF list suggests
 they can switch sending services.
 
+### DNS findings: the Reply-To domain
+
+`teamveristria.com`, looked up on 2026-12-27.
+
+| Record | Result | Meaning |
+|---|---|---|
+| A, `www` | none | no website |
+| NS | `launch1/2.spaceship.net` | DNS hosted at Spaceship |
+| MX | `mx1/mx2.spacemail.com` | replies go to Spaceship's mail service |
+| SPF | `spf.spacemail.com`, `sendersrv.com` | the mail host and one other service may send |
+| DMARC | `p=none` | monitor only, reports to a mailbox on the domain |
+
+It is a mail-only domain. To check one:
+
+```sh
+dig +short A teamveristria.com
+dig +short MX teamveristria.com
+```
+
+`NOERROR` with no answer in full `dig` output means the domain exists without
+that record type. A domain that does not exist gives `NXDOMAIN`.
+
 DNS records on a sending domain:
 
 - **MX** lets it receive replies and bounces.
