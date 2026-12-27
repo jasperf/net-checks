@@ -1,0 +1,7 @@
+# Raw headers and messages contain addresses and tracking tokens
+private/
+*.eml
+*.headers
+pgp.txt
+
+__pycache__/
